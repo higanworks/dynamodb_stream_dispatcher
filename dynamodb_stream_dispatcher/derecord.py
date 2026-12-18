@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 
+import base64
+
 from boto3.dynamodb.types import TypeDeserializer
 
 
@@ -24,9 +26,9 @@ class DeRecord:
                     d[key] = TypeDeserializer().deserialize(image[key])
                 except TypeError:
                     if image[key].get('B'):
-                        d[key] = image[key]['B'].encode()
+                        d[key] = base64.b64decode(image[key]['B'])
                     elif image[key].get('BS'):
-                        d[key] = [x.encode() for x in image[key]['BS']]
+                        d[key] = [base64.b64decode(x) for x in image[key]['BS']]
                     else:
                         d[key] = image[key]
                     continue

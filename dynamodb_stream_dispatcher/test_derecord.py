@@ -50,7 +50,7 @@ def test_includes_b():
     }
     der = DeRecord(test_obj)
     assert der.old.get('ID')
-    assert isinstance(der.old['BIN'], bytes)
+    assert der.old['BIN'] == b"foobar"
 
 
 def test_includes_bs():
@@ -68,5 +68,4 @@ def test_includes_bs():
     }
     der = DeRecord(test_obj)
     assert der.old.get('ID')
-    for x in der.old['BINS']:
-        assert isinstance(x, bytes)
+    assert der.old['BINS'] == [b"foobar", b"foobarbar"]

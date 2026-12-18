@@ -21,11 +21,11 @@ class DynamoStreamDispatcher:
         """
         results = []
         for r in self.records:
-            try:
-                for runner in getattr(self, 'on_' + r.event_name.lower()):
-                    results.append(runner(r))
-            except AttributeError:
+            runners = getattr(self, 'on_' + r.event_name.lower(), None)
+            if runners is None:
                 print("Unknown event " + r.event_name)
                 continue
+            for runner in runners:
+                results.append(runner(r))
 
         return results

@@ -8,7 +8,7 @@ requires = open('requirements.txt').read().splitlines()
 
 setup(
     name="dynamodb_stream_dispatcher",
-    version='0.4.1',
+    version='0.5.0',
     description=description,
     long_description=description,
     author="SAWANOBORI Yukihiko",
